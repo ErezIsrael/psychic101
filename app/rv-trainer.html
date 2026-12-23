@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
-<link rel="stylesheet" href="styles.css?v=1.9.2">
+<link rel="stylesheet" href="styles.css?v=1.9.3">
 <style>
   /* RV-Trainer specific overrides */
   .nav-row {
@@ -74,6 +74,19 @@
         <li data-i18n="rv-tip4">Don't force or guess — let impressions come naturally</li>
         <li data-i18n="rv-tip5">Watch for AOL (analytical overlays) — label them and move on</li>
       </ul>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="rv-source-title">🎯 Target Source</h2>
+      <div class="category-select">
+        <button class="cat-btn active" data-source="random" onclick="selectTargetSource(this)" data-i18n="rv-source-random">🎲 Random target</button>
+        <button class="cat-btn" data-source="community" onclick="selectTargetSource(this)" data-i18n="rv-source-community">🌐 Community code</button>
+      </div>
+      <div class="field" id="community-code-field" style="display:none;margin-top:0.75rem">
+        <label for="community-code-input" data-i18n="rv-community-label">External target code</label>
+        <input type="text" id="community-code-input" maxlength="32" data-i18n-placeholder="rv-community-placeholder" placeholder="Paste the target code from your source (e.g. an r/remoteviewing weekly target)">
+        <p style="color:var(--text-dim);font-size:0.85rem;margin-top:0.4rem" data-i18n="rv-community-hint">The app runs the same blind protocol. After the session, compare your impressions with the real target from your source.</p>
+      </div>
     </div>
 
     <button class="btn btn-primary" onclick="startSession()" data-i18n="start-new-session">
@@ -277,6 +290,10 @@
 
     <img id="feedback-image" class="target-image" src="" alt="Target">
 
+    <div class="card" id="community-reveal-note" style="display:none">
+      <p data-i18n="rv-community-reveal">🌐 This session used an external target code — the app can't reveal it. Compare your impressions with the real target from your source, then rate the session below.</p>
+    </div>
+
     <div class="feedback-grid">
       <div class="card">
         <h2 data-i18n="your-impressions">Your Impressions</h2>
@@ -292,6 +309,18 @@
             <button class="cat-btn" data-rating="3" onclick="rateAccuracy(this)">3 — Moderate</button>
             <button class="cat-btn" data-rating="4" onclick="rateAccuracy(this)">4 — Strong</button>
             <button class="cat-btn" data-rating="5" onclick="rateAccuracy(this)">5 — Excellent</button>
+          </div>
+        </div>
+        <div class="field">
+          <label data-i18n="rv-tcat-label">What kind of target was it?</label>
+          <div class="category-select">
+            <button class="cat-btn" data-tcat="person" onclick="selectTargetCat(this)" data-i18n="rv-tcat-person">Person</button>
+            <button class="cat-btn" data-tcat="place" onclick="selectTargetCat(this)" data-i18n="rv-tcat-place">Place</button>
+            <button class="cat-btn" data-tcat="object" onclick="selectTargetCat(this)" data-i18n="rv-tcat-object">Object</button>
+            <button class="cat-btn" data-tcat="nature" onclick="selectTargetCat(this)" data-i18n="rv-tcat-nature">Nature</button>
+            <button class="cat-btn" data-tcat="structure" onclick="selectTargetCat(this)" data-i18n="rv-tcat-structure">Structure</button>
+            <button class="cat-btn" data-tcat="abstract" onclick="selectTargetCat(this)" data-i18n="rv-tcat-abstract">Abstract</button>
+            <button class="cat-btn" data-tcat="unknown" onclick="selectTargetCat(this)" data-i18n="rv-tcat-unknown">Unknown</button>
           </div>
         </div>
         <div class="field">
@@ -341,12 +370,14 @@
   <div class="modal" id="modal-content" onclick="event.stopPropagation()"></div>
 </div>
 
-<script src="utils.js?v=1.9.2"></script>
+<script src="utils.js?v=1.9.3"></script>
 <script>
 // ─── RV-Trainer App-Specific Logic ────────────────────────
 let currentSession = null;
 let selectedCategory = null;
 let selectedRating = null;
+let targetSource = 'random';
+let selectedTargetCat = null;
 let isDrawing = false;
 let lastX = 0, lastY = 0;
 let canvasInitialized = false;
@@ -359,19 +390,43 @@ function getImageUrl(code) {
   return 'https://picsum.photos/seed/' + seed + '/600/400';
 }
 
+function selectTargetSource(btn) {
+  document.querySelectorAll('[data-source]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  targetSource = btn.dataset.source;
+  document.getElementById('community-code-field').style.display = targetSource === 'community' ? '' : 'none';
+}
+
+function selectTargetCat(btn) {
+  document.querySelectorAll('[data-tcat]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selectedTargetCat = btn.dataset.tcat;
+}
+
 function startSession() {
-  const code = generateCode();
+  let code = generateCode();
+  if (targetSource === 'community') {
+    const input = document.getElementById('community-code-input');
+    code = (input.value || '').trim();
+    if (!code) {
+      alert(t('rv-community-required'));
+      input.focus();
+      return;
+    }
+  }
   currentSession = {
-    code, imageUrl: getImageUrl(code), timestamp: Date.now(),
+    code, imageUrl: targetSource === 'community' ? null : getImageUrl(code), timestamp: Date.now(),
+    source: targetSource, externalCode: targetSource === 'community' ? code : null,
     ideogram: { category: null, notes: '' },
     sensory: {}, dimensions: {}, emotions: {},
-    rating: null, feedbackNotes: '', duration: 0
+    rating: null, targetCategory: null, feedbackNotes: '', duration: 0
   };
   document.getElementById('target-code-display').textContent = code;
   document.getElementById('tip-code').textContent = code;
   clearCanvas();
   selectedCategory = null;
   selectedRating = null;
+  selectedTargetCat = null;
   document.querySelectorAll('textarea').forEach(t => t.value = '');
   document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
   startTimer();
@@ -415,7 +470,10 @@ function revealTarget() {
   };
   currentSession.duration = getTimerSeconds();
   stopTimer();
-  document.getElementById('feedback-image').src = currentSession.imageUrl;
+  const isCommunity = currentSession.source === 'community';
+  document.getElementById('feedback-image').style.display = isCommunity ? 'none' : '';
+  document.getElementById('community-reveal-note').style.display = isCommunity ? '' : 'none';
+  if (!isCommunity) document.getElementById('feedback-image').src = currentSession.imageUrl;
   const summary = document.getElementById('feedback-summary');
   let html = '';
   if (currentSession.ideogram.notes) html += `<p><strong>Ideogram:</strong> ${esc(currentSession.ideogram.notes)}</p>`;
@@ -446,6 +504,7 @@ function rateAccuracy(btn) {
 
 function saveSession() {
   currentSession.rating = selectedRating;
+  currentSession.targetCategory = selectedTargetCat;
   currentSession.feedbackNotes = document.getElementById('feedback-notes').value;
   const sessions = loadSessions();
   sessions.unshift(currentSession);

@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.9.2';
+const APP_VERSION = '1.9.3';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -189,6 +189,32 @@ const TRANSLATIONS = {
     'rv-title': '🔮 Psychic101',
     'rv-subtitle': '— RV Trainer',
     'rv-desc': 'Practice Controlled Remote Viewing (CRV) with randomized targets. Each session gives you a target code — record your impressions, then reveal the target to compare.',
+    // RV blind-target protocol + practice insights (v1.9.3)
+    'rv-source-title': '🎯 Target Source',
+    'rv-source-random': '🎲 Random target',
+    'rv-source-community': '🌐 Community code',
+    'rv-community-label': 'External target code',
+    'rv-community-placeholder': 'Paste the target code from your source (e.g. an r/remoteviewing weekly target)',
+    'rv-community-hint': 'The app runs the same blind protocol. After the session, compare your impressions with the real target from your source.',
+    'rv-community-required': 'Please enter the external target code (or switch to a random target).',
+    'rv-community-reveal': '🌐 This session used an external target code — the app can\'t reveal it. Compare your impressions with the real target from your source, then rate the session below.',
+    'rv-tcat-label': 'What kind of target was it?',
+    'rv-tcat-person': 'Person',
+    'rv-tcat-place': 'Place',
+    'rv-tcat-object': 'Object',
+    'rv-tcat-nature': 'Nature',
+    'rv-tcat-structure': 'Structure',
+    'rv-tcat-abstract': 'Abstract',
+    'rv-tcat-unknown': 'Unknown',
+    'rv-tcat-unspecified': 'Unspecified',
+    'analyzer-insights-title': '📈 Practice Insights',
+    'analyzer-insights-rv-cats': 'Remote viewing — average rating by target type',
+    'analyzer-insights-rv-source': 'Remote viewing — by target source',
+    'analyzer-insights-zener': 'Zener — hit rate by symbol',
+    'analyzer-insights-trend-up': 'Improving',
+    'analyzer-insights-trend-down': 'Declining',
+    'analyzer-insights-trend-flat': 'Steady',
+    'analyzer-insights-empty': 'No RV ratings or Zener sessions yet — insights appear once you have practice data.',
     'how-it-works': 'How It Works',
     'crv-step1': 'Get a target code — a random 8-digit number linked to a hidden image',
     'crv-step2': 'Draw your ideogram — let your hand move freely to capture the gestalt',
@@ -1100,6 +1126,32 @@ const TRANSLATIONS = {
     'rv-title': '🔮 Psychic101',
     'rv-subtitle': '— מאמן RV',
     'rv-desc': 'תרגל ראייה מרחוק מבוקרת (CRV) עם יעדים אקראיים. כל סשן נותן לך קוד יעד — רשום את הרושמים שלך, ואז חשוף את היעד להשוואה.',
+    // RV blind-target protocol + practice insights (v1.9.3)
+    'rv-source-title': '🎯 מקור היעד',
+    'rv-source-random': '🎲 יעד אקראי',
+    'rv-source-community': '🌐 קוד קהילתי',
+    'rv-community-label': 'קוד יעד חיצוני',
+    'rv-community-placeholder': 'הדבק את קוד היעד מהמקור שלך (למשל יעד שבועי מ-r/remoteviewing)',
+    'rv-community-hint': 'האפליקציה מריצה את אותו פרוטוקול עיוור. אחרי הסשן, השוו את הרושמים שלכם ליעד האמיתי מהמקור.',
+    'rv-community-required': 'נא הזן את קוד היעד החיצוני (או עבור ליעד אקראי).',
+    'rv-community-reveal': '🌐 הסשן השתמש בקוד יעד חיצוני — האפליקציה לא יכולה לחשוף אותו. השוו את הרושמים שלכם ליעד האמיתי מהמקור, ודרגו את הסשן למטה.',
+    'rv-tcat-label': 'איזה סוג יעד זה היה?',
+    'rv-tcat-person': 'אדם',
+    'rv-tcat-place': 'מקום',
+    'rv-tcat-object': 'חפץ',
+    'rv-tcat-nature': 'טבע',
+    'rv-tcat-structure': 'מבנה',
+    'rv-tcat-abstract': 'מופשט',
+    'rv-tcat-unknown': 'לא ידוע',
+    'rv-tcat-unspecified': 'לא צוין',
+    'analyzer-insights-title': '📈 תובנות אימון',
+    'analyzer-insights-rv-cats': 'ראייה מרחוק — דירוג ממוצע לפי סוג יעד',
+    'analyzer-insights-rv-source': 'ראייה מרחוק — לפי מקור יעד',
+    'analyzer-insights-zener': 'זנר — שיעור פגיעה לפי סמל',
+    'analyzer-insights-trend-up': 'משפר',
+    'analyzer-insights-trend-down': 'יורד',
+    'analyzer-insights-trend-flat': 'יציב',
+    'analyzer-insights-empty': 'עוד אין דירוגי ראייה מרחוק או סשני זנר — התובנות יופיעו ברגע שיש נתוני אימון.',
     'how-it-works': 'איך זה עובד',
     'crv-step1': 'קבל קוד יעד — מספר אקראי של 8 ספרות מקושר לתמונה סמויה',
     'crv-step2': 'צייר את האיידיוגרמה שלך — תן לידיך לזוז בחופשיות כדי לתפוס את הגסטלט',
@@ -1912,6 +1964,11 @@ function setLang(lang) {
   if (ls) ls.innerHTML = langSelectorHTML();
   applyTranslations();
   renderVersion();
+  // Opt-in hook: pages with dynamically-rendered content (charts, lists) can
+  // re-render themselves on language switch by defining window.onLangChange.
+  if (typeof window.onLangChange === 'function') {
+    try { window.onLangChange(lang); } catch (e) { /* page hook failed — ignore */ }
+  }
 }
 
 // ─── Version Tag ──────────────────────────────────────────

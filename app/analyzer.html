@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
-<link rel="stylesheet" href="styles.css?v=1.9.2">
+<link rel="stylesheet" href="styles.css?v=1.9.3">
 <style>
   /* App accent palette */
   :root { --accent: #1d4ed8; --accent2: #2563eb; --accent-light: rgba(29, 78, 216, 0.10); }
@@ -125,6 +125,9 @@
     <h2 class="section-title" data-i18n="analyzer-accuracy">Accuracy by App</h2>
     <div class="bar-chart" id="accuracy-chart"></div>
 
+    <h2 class="section-title" data-i18n="analyzer-insights-title">📈 Practice Insights</h2>
+    <div id="insights-chart"></div>
+
     <h2 class="section-title" data-i18n="analyzer-peak-times">Peak Activity Times</h2>
     <div class="time-chart" id="time-chart"></div>
 
@@ -135,7 +138,7 @@
   </div>
 </main>
 
-<script src="utils.js?v=1.9.2" defer></script>
+<script src="utils.js?v=1.9.3" defer></script>
 <script>
 // ─── Signal Line Analyzer ─────────────────────────────────
 const APP_KEYS = {
@@ -163,6 +166,7 @@ function analyzeAll() {
   renderOverview(data);
   renderDataSources(data);
   renderAccuracyChart(data);
+  renderInsights(data);
   renderTimeChart(data);
   renderAOLChart(data);
 }
@@ -296,6 +300,92 @@ function renderAccuracyChart(data) {
   }).join('');
 }
 
+// ─── Practice Insights: RV by category/source/trend + Zener per symbol (v1.9.3) ───
+function meanRating(arr) { return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0; }
+
+function insightBar(label, value, max, note) {
+  const pct = max ? (value / max * 100) : 0;
+  const cls = pct >= 70 ? 'green' : pct >= 40 ? 'yellow' : 'red';
+  const shown = max === 100 ? value.toFixed(0) + '%' : value.toFixed(1);
+  const noteHtml = note ? ` <span style="color:var(--text-dim);font-size:0.75rem">${note}</span>` : '';
+  return `<div class="bar-row">
+    <div class="bar-label">${label}${noteHtml}</div>
+    <div class="bar-track"><div class="bar-fill ${cls}" style="width:${Math.min(pct, 100)}%">${shown}</div></div>
+  </div>`;
+}
+
+function renderInsights(data) {
+  const container = document.getElementById('insights-chart');
+  const rows = [];
+  const rv = data['rv-trainer'] || [];
+
+  // RV — average rating by target category
+  const byCat = {};
+  rv.forEach(s => {
+    if (!s.rating) return;
+    const cat = s.targetCategory || 'unspecified';
+    (byCat[cat] = byCat[cat] || []).push(s.rating);
+  });
+  const catKeys = Object.keys(byCat);
+  if (catKeys.length) {
+    rows.push(`<div class="insight-group-title">${t('analyzer-insights-rv-cats')}</div>`);
+    catKeys.sort((a, b) => meanRating(byCat[b]) - meanRating(byCat[a])).forEach(cat => {
+      const label = t('rv-tcat-' + cat) || cat;
+      rows.push(insightBar(label, meanRating(byCat[cat]), 5, byCat[cat].length + '×'));
+    });
+  }
+
+  // RV — by target source (random vs community)
+  const bySrc = {};
+  rv.forEach(s => {
+    if (s.rating && s.source) (bySrc[s.source] = bySrc[s.source] || []).push(s.rating);
+  });
+  if (bySrc.random || bySrc.community) {
+    rows.push(`<div class="insight-group-title">${t('analyzer-insights-rv-source')}</div>`);
+    if (bySrc.random) rows.push(insightBar(t('rv-source-random'), meanRating(bySrc.random), 5, bySrc.random.length + '×'));
+    if (bySrc.community) rows.push(insightBar(t('rv-source-community'), meanRating(bySrc.community), 5, bySrc.community.length + '×'));
+  }
+
+  // RV — trend: last 10 rated sessions vs the 10 before (rv_sessions is newest-first)
+  const ratings = rv.filter(s => s.rating).map(s => s.rating); // newest-first
+  if (ratings.length >= 6) {
+    const recent = ratings.slice(0, 10);
+    const prior = ratings.slice(10, 20);
+    if (prior.length >= 3) {
+      const d = meanRating(recent) - meanRating(prior);
+      const trend = d > 0.3 ? 'up' : d < -0.3 ? 'down' : 'flat';
+      const arrow = trend === 'up' ? '📈' : trend === 'down' ? '📉' : '➡️';
+      rows.push(`<div class="insight-trend insight-${trend}">${arrow} ${t('analyzer-insights-trend-' + trend)} — ${meanRating(recent).toFixed(1)} vs ${meanRating(prior).toFixed(1)}</div>`);
+    }
+  }
+
+  // Zener — hit rate per symbol across all sessions
+  const symStats = {};
+  (data['zener'] || []).forEach(sess => {
+    (sess.trials || []).forEach(tr => {
+      if (!tr || !tr.target) return;
+      symStats[tr.target] = symStats[tr.target] || { hits: 0, total: 0 };
+      symStats[tr.target].total++;
+      if (tr.correct) symStats[tr.target].hits++;
+    });
+  });
+  const symKeys = Object.keys(symStats);
+  if (symKeys.length) {
+    rows.push(`<div class="insight-group-title">${t('analyzer-insights-zener')}</div>`);
+    symKeys.forEach(sym => {
+      const st = symStats[sym];
+      const pct = st.total ? st.hits / st.total * 100 : 0;
+      rows.push(insightBar(t('sym-' + sym) || sym, pct, 100, st.hits + '/' + st.total));
+    });
+  }
+
+  if (!rows.length) {
+    container.innerHTML = '<div class="card" style="text-align:center;color:var(--text-dim)">' + t('analyzer-insights-empty') + '</div>';
+    return;
+  }
+  container.innerHTML = rows.join('');
+}
+
 function renderTimeChart(data) {
   const container = document.getElementById('time-chart');
   const hours = new Array(24).fill(0);
@@ -361,6 +451,8 @@ document.addEventListener('DOMContentLoaded', () => {
   applyTranslations();
   analyzeAll();
   showTip('analyzer');
+  // Re-render all charts/insights when the user switches language
+  window.onLangChange = () => analyzeAll();
 });
 </script>
 

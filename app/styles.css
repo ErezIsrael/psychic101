@@ -2000,3 +2000,10 @@ footer {
   padding: 0.75rem 0.9rem;
   font-size: 0.9rem;
 }
+
+/* ─── v1.9.3: practice insights ─── */
+.insight-group-title { font-weight: 600; margin: 1rem 0 0.5rem; color: var(--text); }
+.insight-trend { margin: 0.75rem 0; font-weight: 600; }
+.insight-trend.insight-up { color: var(--success); }
+.insight-trend.insight-down { color: var(--danger); }
+.insight-trend.insight-flat { color: var(--text-dim); }
