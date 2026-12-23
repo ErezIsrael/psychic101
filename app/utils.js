@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.9.2';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -781,12 +781,27 @@ const TRANSLATIONS = {
     'about-hero-desc': 'A free, open-source suite of 18 apps designed to help you explore and develop psychic abilities through structured practice, journaling, and analysis.',
     'about-what-title': 'What is Psychic101?',
     'about-what-desc': 'Psychic101 is a collection of browser-based training tools for exploring extrasensory perception (ESP), remote viewing, and related psychic phenomena. Each app targets a specific skill or practice area, from classic Zener card exercises to full Controlled Remote Viewing (CRV) protocol sessions.',
-    'about-what-philosophy': 'The project is built on the principle that psychic abilities can be developed through consistent, structured practice — much like any other skill. The apps provide the framework; you provide the focus.',
+    'about-what-philosophy': 'The project is built on a simple idea: attention and intuition are skills that grow with consistent, structured practice — much like any other skill. Whether psi phenomena are real is an open scientific question; the practice itself sharpens awareness and is enjoyable either way. The apps provide the framework; you provide the focus.',
     'about-privacy': 'This site does not track your data. Everything you see is stored locally in your browser. Released as open source for testing and educational purposes.',
     'about-apps-title': 'The Apps',
     'about-research-title': 'Research Foundation',
     'about-research-desc': 'The training methods in Psychic101 are grounded in decades of research, including:',
     'about-research-note': 'For detailed research, see <a href="https://github.com/ErezIsrael/psychic101/blob/main/research.md" target="_blank" rel="noopener">research.md</a> and <a href="https://github.com/ErezIsrael/psychic101/blob/main/TRAINING_TECHNIQUES.md" target="_blank" rel="noopener">TRAINING_TECHNIQUES.md</a> in the project repository.',
+    // Honesty panel (v1.9.2)
+    'science-title': '🔬 The Science, Honestly',
+    'science-intro': 'You deserve the real picture — the interesting parts and the caveats both.',
+    'science-solid-title': 'What has solid evidence',
+    'science-solid-1': '<strong>Attention & body awareness:</strong> a 2025 pre-registered meta-analysis (29 RCTs, ~2,200 participants) found that mindfulness practice produces small-to-medium gains in interoception and attention. <a href="https://www.nature.com/articles/s41598-025-22661-4" target="_blank" rel="noopener">Treves et al., Scientific Reports</a>',
+    'science-solid-2': '<strong>Dream recall:</strong> keeping a dream journal reliably improves dream recall — one of the most replicated findings in sleep research. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6378621/" target="_blank" rel="noopener">Study</a>',
+    'science-contested-title': 'What is contested',
+    'science-contested-1': '<strong>Psi & remote viewing:</strong> a 2024 registered-report meta-analysis of Ganzfeld studies reported effects that survived publication-bias checks <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11134153/" target="_blank" rel="noopener">(Tressoldi & Storm)</a>, but published critiques argue statistical errors inflated those effects <a href="https://doi.org/10.31156/jaex.26222" target="_blank" rel="noopener">(JAEX)</a>, and a 2025 review asks what psi research can and cannot claim <a href="https://doi.org/10.1080/09540261.2025.2466485" target="_blank" rel="noopener">(2025 review)</a>. Honest summary: small, contested effects — treat this as exploration, not evidence.',
+    'science-scores-title': 'What our scores mean',
+    'science-scores': 'Accuracy, streaks and levels are practice feedback — they help you notice patterns and stay curious. They are not proof that anyone has psychic powers, and we never present them that way.',
+    'science-care': 'This is play, not therapy: Psychic101 makes no medical or mental-health claims. If any practice leaves you anxious or disoriented, take a break — a grounding exercise, some fresh air, or a conversation with someone you trust can help.',
+    'science-hub-summary': '🔬 About the science — what\'s proven, what\'s play',
+    'science-hub-1': 'Psychic101 is a practice playground. Some of what we train has solid science behind it — attention, body awareness, dream recall. Psi (ESP) and remote-viewing effects are genuine research subjects, but the results are small and contested.',
+    'science-hub-2': 'Scores and stats here are practice feedback, not proof of powers. Explore, learn, have fun — believe what you like.',
+    'science-hub-more': 'Read the full picture on the About page →',
     'about-how-title': 'How to Use',
     'about-how-1': '<strong>Start with Grounding</strong> — Use the Grounding Coach before each session to center yourself and reduce analytical overlay (AOL).',
     'about-how-2': '<strong>Practice daily</strong> — Consistency matters more than duration. Even 10 minutes a day builds skill over time.',
@@ -1673,12 +1688,27 @@ const TRANSLATIONS = {
     'about-hero-desc': 'סוויטה חינמית בקוד פתוח של 18 אפליקציות לעזרה בחקר ופיתוח יכולות קריאת מחשבות דרך תרגול מסודר, יומן וניתוח.',
     'about-what-title': 'מה זה Psychic101?',
     'about-what-desc': 'Psychic101 הוא אוסף כלים לתרגול בדפדפן לחקר תפיסה חושי-חויה (ESP), ראייה מרחוק, ותופעות פסיכו-אקטיביות קשורות. כל אפליקציה מתמקדת במיומנות ספציפית, מתרגול קלפי זנר קלאסי ועד פרוטוקול CRV מלא.',
-    'about-what-philosophy': 'הפרויקט מבוסס על העקרון שיכולות קריאת מחשבות ניתנות לפיתוח דרך תרגול עקבי ומסודר — כמו כל מיומנות אחרת. האפליקציות מספקות את המסגרת; אתה מספק את המיקוד.',
+    'about-what-philosophy': 'הפרויקט מבוסס על רעיון פשוט: קשב ואינטואיציה הם מיומנויות שצומחות דרך תרגול עקבי ומסודר — כמו כל מיומנות אחרת. אם תופעות פסי אמיתיות — זו שאלה מדעית פתוחה; התרגול עצמו מחדד את המודעות והוא מהנה בכל מקרה. האפליקציות מספקות את המסגרת; אתה מספק את המיקוד.',
     'about-privacy': 'אתר זה אינו עוקב אחר הנתונים שלך. כל מה שאתה רואה נשמר באופן מקומי בדפדפן שלך. שוחרר כקוד פתוח למטרות בדיקה וחינוכיות.',
     'about-apps-title': 'האפליקציות',
     'about-research-title': 'יסודות המחקר',
     'about-research-desc': 'שיטות התרגול ב-Psychic101 מבוססות על עשורים של מחקר, כולל:',
     'about-research-note': 'למחקר מפורט, ראו <a href="https://github.com/ErezIsrael/psychic101/blob/main/research.md" target="_blank" rel="noopener">research.md</a> ו-<a href="https://github.com/ErezIsrael/psychic101/blob/main/TRAINING_TECHNIQUES.md" target="_blank" rel="noopener">TRAINING_TECHNIQUES.md</a> במאגר הפרויקט.',
+    // Honesty panel (v1.9.2)
+    'science-title': '🔬 המדע, ביושר',
+    'science-intro': 'אתם ראויים לתמונה המלאה — גם החלקים המעניינים וגם ההסתייגויות.',
+    'science-solid-title': 'מה שיש עליו עדות מוצקה',
+    'science-solid-1': '<strong>קשב ומודעות גופנית:</strong> מטא-ניתוח קדם-רשום מ-2025 (29 מחקרי RCT, כ-2,200 משתתפים) מצא שתרגול מיינדפולנס מייצר שיפור קטן-עדבינוני באינטרסופציה (מודעות פנימית) ובקשב. <a href="https://www.nature.com/articles/s41598-025-22661-4" target="_blank" rel="noopener">Treves et al., Scientific Reports</a>',
+    'science-solid-2': '<strong>זכירת חלומות:</strong> ניהול יומן חלומות משפר באופן אמין את זכירת החלומות — אחד הממצאים האמינים ביותר במחקר השינה. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6378621/" target="_blank" rel="noopener">מחקר</a>',
+    'science-contested-title': 'מה ששנוי במחלוקת',
+    'science-contested-1': '<strong>פסי וראייה מרחוק:</strong> מטא-ניתוח מסוג registered-report משנת 2024 על מחקרי Ganzfeld דיווח על אפקטים שהחזיקו מעמד בבדיקת הטיית פרסום <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11134153/" target="_blank" rel="noopener">(Tressoldi & Storm)</a>, אך ביקורת שפורסמה טוענת ששגיאות סטטיסטיות נפחו את האפקטים <a href="https://doi.org/10.31156/jaex.26222" target="_blank" rel="noopener">(JAEX)</a>, וסקירה מ-2025 שואלת מה מחקר פסי יכול ואינו יכול לטעון <a href="https://doi.org/10.1080/09540261.2025.2466485" target="_blank" rel="noopener">(סקירת 2025)</a>. סיכום כן: אפקטים קטנים ושנויים במחלוקת — התייחסו לזה כחקרר, לא כראיה.',
+    'science-scores-title': 'מה שהציונים כאן אומרים',
+    'science-scores': 'דיוק, רצפים ורמות הם משוב אימון — הם עוזרים לזהות דפוסים ולהישאר סקרנים. הם אינם הוכחה שיש למישהו כוחות פסיכיים, ואנחנו לעולם לא מציגים אותם כך.',
+    'science-care': 'זה משחק, לא טיפול: Psychic101 אינו מציג טענות רפואיות או נפשיות. אם תרגול משאיר אתכם חרדים או מבולבלים, קחו הפסקה — תרגול עיגון, אוויר צלול או שיחה עם מישהו שאתם סומכים עליו יכולים לעזור.',
+    'science-hub-summary': '🔬 על המדע — מה מוכח, מה משחק',
+    'science-hub-1': 'Psychic101 הוא מגרש אימונים. חלק ממה שאנחנו מתרגלים לו יש מדע מוצק מאחוריו — קשב, מודעות גופנית, זכירת חלומות. גם אפקטים של פסי (ESP) וגם ראייה מרחוק הם נושאי מחקר אמיתיים, אבל התוצאות קטנות ושנויות במחלוקת.',
+    'science-hub-2': 'ציונים וסטטיסטיקות כאן הם משוב אימון, לא הוכחה לכוחות. חקרו, למדו, תיהנו — האמינו במה שאתם רוצים.',
+    'science-hub-more': 'קראו את התמונה המלאה בעמוד האודות ←',
     'about-how-title': 'איך להשתמש',
     'about-how-1': '<strong>התחל עם עיגון</strong> — השתמש במדריך העיגון לפני כל סשן כדי למקד את עצמך ולהפחית חפיפה אנליטית (AOL).',
     'about-how-2': '<strong>תרגל יומיומית</strong> — עקביות חשובה יותר מאורך זמן. גם 10 דקות ביום בונות מיומנות לאורך זמן.',

@@ -1978,3 +1978,25 @@ footer {
   background: rgba(34, 197, 94, 0.12);
   border-color: var(--success);
 }
+
+/* ─── v1.9.2: honesty panel ─── */
+.science-panel {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.1rem;
+}
+.science-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+.science-panel-body { margin-top: 0.75rem; color: var(--text-dim); font-size: 0.92rem; }
+.science-panel-body p { margin: 0.5rem 0; }
+.science-care {
+  background: var(--accent-light);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9rem;
+}
