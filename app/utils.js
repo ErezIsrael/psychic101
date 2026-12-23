@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.9.1';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -819,7 +819,7 @@ const TRANSLATIONS = {
     'legal-privacy-h2': '2. No Cookies',
     'legal-privacy-p3': 'Psychic101 does <strong>not</strong> use cookies. All persistent data is stored via <code>localStorage</code> or <code>sessionStorage</code>, which are browser-based storage mechanisms that keep data on your device only.',
     'legal-privacy-h3': '3. No Third-Party Services',
-    'legal-privacy-p4': 'Psychic101 does not load any external scripts, analytics, advertising, or tracking services. The only external resource accessed is <strong>Wikimedia/Wikipedia</strong> images, which are fetched by the Random Object Viewer feature for training purposes.',
+    'legal-privacy-p4': 'Psychic101 does not load any external scripts, analytics, advertising, or tracking services. Two features fetch random training targets over the network when you use them: the <strong>Random Object Viewer</strong> requests random article summaries from the Wikipedia API and random images from picsum.photos, and the <strong>Remote Viewing Trainer</strong> displays random images from picsum.photos. These requests carry no personal data — your practice data never leaves your device.',
     'legal-privacy-p4b': 'Note on voice input: the Dream Catcher\'s voice button uses your browser\'s built-in speech-recognition service (e.g., Google in Chrome). Audio is processed by that service and is not transmitted to or stored by Psychic101.',
     'legal-privacy-h4': '4. Data Deletion',
     'legal-privacy-p5': 'You can delete all stored data at any time by:',
@@ -1711,7 +1711,7 @@ const TRANSLATIONS = {
     'legal-privacy-h2': '2. ללא עוגיות',
     'legal-privacy-p3': 'Psychic101 <strong>אינו</strong> משתמש בעוגיות. כל הנתונים הקבועים מאוחסנים באמצעות <code>localStorage</code> או <code>sessionStorage</code>, שהם מנגנוני אחסון מבוססי דפדפן שמחזיקים נתונים על המכשיר שלך בלבד.',
     'legal-privacy-h3': '3. ללא שירותים חיצוניים',
-    'legal-privacy-p4': 'Psychic101 אינו טוען סקריפטים חיצוניים, אנליטיקה, פרסומות או שירותי מעקב. המשאב החיצוני היחיד שנגש הוא תמונות <strong>ויקימדיה/ויקיפדיה</strong>, הנטענות על ידי תכונת צופה האובייקט האקראי למטרות אימון.',
+    'legal-privacy-p4': 'Psychic101 אינו טוען סקריפטים חיצוניים, אנליטיקה, פרסומות או שירותי מעקב. שתי תכונות מושכות יעדי אימון אקראיים מהרשת בעת השימוש בהן: <strong>צופה האובייקט האקראי</strong> מבקש תקצירי ערכים אקראיים מ-Wikipedia API ותמונות אקראיות מ-picsum.photos, ו<strong>מאמן הראייה מרחוק</strong> מציג תמונות אקראיות מ-picsum.photos. הבקשות אינן מכילות נתונים אישיים — נתוני האימון שלך לא עוזבים את המכשיר שלך.',
     'legal-privacy-p4b': 'הערה על קלט קול: כפתור הקול ב-Dream Catcher משתמש בשירות ההכרה הקולית המובנה בדפדפן שלך (למשל Google ב-Chrome). הקול מעובד על ידי השירות ואינו נשלח או נשמר על ידי Psychic101.',
     'legal-privacy-h4': '4. מחיקת נתונים',
     'legal-privacy-p5': 'אתה יכול למחוק את כל הנתונים המאוחסנים בכל עת על ידי:',

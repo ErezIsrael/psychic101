@@ -12,7 +12,7 @@
 
 - **18 apps** covering remote viewing, ESP training, intuition games, dream work, and more
 - **Bilingual** — English and Hebrew (RTL), auto-detected from browser language
-- **Gamified** — XP, levels, badges, streaks, daily challenges, and confetti
+- **Gamified** — XP, levels, badges, streaks (with earned streak freezes & comeback challenges), daily challenges, weekly recap card, and confetti
 - **Psychic Profile** — Track your level, stats, badges, and weekly progress
 - **100% private** — Zero tracking, zero analytics, zero cookies. All data stays in your browser (`localStorage`)
 - **Mobile-first** — Works on any device, tested on Android (Brave, Chrome, Firefox) and iOS (Safari)
@@ -107,7 +107,8 @@ Earn XP by using any app. Level up through 11 ranks:
 
 ### Daily Engagement
 
-- **Streaks** — Tracks consecutive days of practice
+- **Streaks** — Tracks consecutive days of practice; earn a streak freeze for every 7-day streak (max 2) that automatically covers a missed day. Break a 3+ day streak? A comeback challenge lets you rebuild with a bonus reward.
+- **Weekly Recap** — A "Wrapped"-style card on your profile: days practiced, XP, sessions, top-focus app — shareable
 - **Daily Challenges** — Rotating tasks to encourage variety
 - **Time-of-Day Prompts** — Context-aware suggestions (e.g., dream logging in the morning)
 - **Fun Facts** — Rotating educational tidbits about psychic phenomena
@@ -119,13 +120,19 @@ Earn XP by using any app. Level up through 11 ranks:
 
 Psychic101 makes a strong privacy guarantee:
 
-- ❌ No external calls
 - ❌ No tracking
 - ❌ No analytics
 - ❌ No beacons
 - ❌ No cookies
+- ❌ No external scripts
 
-All data is stored locally in your browser using `localStorage` (with `sessionStorage` fallback). Nothing leaves your device.
+All practice data is stored locally in your browser using `localStorage` (with `sessionStorage` fallback) — it never leaves your device.
+
+The only network requests are random training targets, fetched on demand when you use them: the **Random Object Viewer** (Wikipedia API summaries + picsum.photos images) and the **Remote Viewing Trainer** (picsum.photos images). These requests carry no personal data.
+
+### Backup
+
+Because all data lives in your browser, clearing site data would erase it. The Profile page has one-click **JSON export/import** so you can back up your journal, dreams, and progress anywhere.
 
 ---
 
