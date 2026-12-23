@@ -16,13 +16,13 @@
   <meta name="twitter:description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
-<link rel="stylesheet" href="styles.css?v=1.9.3">
+<link rel="stylesheet" href="styles.css?v=1.9.4">
 <style>
   /* App accent palette */
   :root { --accent: #8b5cf6; --accent2: #a78bfa; --accent-light: rgba(139, 92, 246, 0.10); }
 </style>
 
-<script src="utils.js?v=1.9.3" defer></script>
+<script src="utils.js?v=1.9.4" defer></script>
 <style>
   .dream-catcher-hero {
     text-align: center;
@@ -61,6 +61,16 @@
   .dream-float { animation: float-up 0.6s ease-out; }
   @keyframes float-up { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
 </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#a855f7">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
 </head>
 <body>
   <header>

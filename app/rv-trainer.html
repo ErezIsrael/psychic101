@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
-<link rel="stylesheet" href="styles.css?v=1.9.3">
+<link rel="stylesheet" href="styles.css?v=1.9.4">
 <style>
   /* RV-Trainer specific overrides */
   .nav-row {
@@ -28,6 +28,16 @@
     .nav-row { flex-direction: row; }
   }
 </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#a855f7">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
 </head>
 <body>
 
@@ -370,7 +380,7 @@
   <div class="modal" id="modal-content" onclick="event.stopPropagation()"></div>
 </div>
 
-<script src="utils.js?v=1.9.3"></script>
+<script src="utils.js?v=1.9.4"></script>
 <script>
 // ─── RV-Trainer App-Specific Logic ────────────────────────
 let currentSession = null;

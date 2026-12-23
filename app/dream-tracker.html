@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
-<link rel="stylesheet" href="styles.css?v=1.9.3">
+<link rel="stylesheet" href="styles.css?v=1.9.4">
 <style>
   /* App accent palette */
   :root { --accent: #6d28d9; --accent2: #7c3aed; --accent-light: rgba(109, 40, 217, 0.10); }
@@ -57,6 +57,16 @@
   .mini-stat .val { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
   .mini-stat .lbl { font-size: 0.7rem; color: var(--text-dim); }
 </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#a855f7">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
 </head>
 <body>
 
@@ -221,7 +231,7 @@
   <div class="modal" id="modal-content" onclick="event.stopPropagation()"></div>
 </div>
 
-<script src="utils.js?v=1.9.3"></script>
+<script src="utils.js?v=1.9.4"></script>
 <script>
 let selectedMood = null;
 let selectedSymbols = [];

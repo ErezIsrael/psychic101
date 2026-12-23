@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
-<link rel="stylesheet" href="styles.css?v=1.9.3">
+<link rel="stylesheet" href="styles.css?v=1.9.4">
 <style>
   /* App accent palette */
   :root { --accent: #1d4ed8; --accent2: #2563eb; --accent-light: rgba(29, 78, 216, 0.10); }
@@ -80,6 +80,16 @@
   .time-track { flex: 1; height: 16px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
   .time-fill { height: 100%; background: var(--accent2); border-radius: 3px; }
 </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#a855f7">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
 </head>
 <body>
 
@@ -138,7 +148,7 @@
   </div>
 </main>
 
-<script src="utils.js?v=1.9.3" defer></script>
+<script src="utils.js?v=1.9.4" defer></script>
 <script>
 // ─── Signal Line Analyzer ─────────────────────────────────
 const APP_KEYS = {

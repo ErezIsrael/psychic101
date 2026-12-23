@@ -17,7 +17,17 @@
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
 <meta name="description" content="Accessibility statement for Psychic101.">
-<link rel="stylesheet" href="styles.css?v=1.9.3">
+<link rel="stylesheet" href="styles.css?v=1.9.4">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#a855f7">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
@@ -90,7 +100,7 @@
   </div>
 </footer>
 
-<script src="utils.js?v=1.9.3" defer></script>
+<script src="utils.js?v=1.9.4" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lang-selector').innerHTML = langSelectorHTML();
