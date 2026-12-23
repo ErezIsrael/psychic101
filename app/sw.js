@@ -1,9 +1,9 @@
-// Psychic101 service worker — offline support (v1.9.4)
+// Psychic101 service worker — offline support (v1.9.5)
 // Strategy: precache the app shell (all pages + assets); network-first for
 // navigations (fresh when online, cached when offline); cache-first for
 // static assets (respects the ?v= cache-bust since the full URL is the key).
 // Cross-origin requests (picsum.photos, wikipedia) are never intercepted.
-const VERSION = 'p101-1.9.4';
+const VERSION = 'p101-1.9.5';
 const ASSET_CACHE = VERSION + '-assets';
 const PAGE_CACHE = VERSION + '-pages';
 
@@ -15,6 +15,7 @@ const PRECACHE_URLS = [
   "/card-guess",
   "/clair-id",
   "/color-sense",
+  "/community",
   "/dial-trainer",
   "/dream-catcher",
   "/dream-tracker",
@@ -36,9 +37,9 @@ const PRECACHE_URLS = [
   "/terms-he",
   "/terms",
   "/zener",
-  "/utils.js?v=1.9.4",
-  "/styles.css?v=1.9.4",
-  "/index-app.js?v=1.9.4",
+  "/utils.js?v=1.9.5",
+  "/styles.css?v=1.9.5",
+  "/index-app.js?v=1.9.5",
   "/og-image.png",
   "/icon-192.png",
   "/icon-512.png",
