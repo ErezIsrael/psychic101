@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%94%AE%3C%2Ftext%3E%3C%2Fsvg%3E">
   <title>Psychic101 — Profile</title>
-  <link rel="stylesheet" href="styles.css?v=1.7.5">
+  <link rel="stylesheet" href="styles.css?v=1.9.0">
   <style>
     /* App accent palette */
     :root { --accent: #d97706; --accent2: #f59e0b; --accent-light: rgba(217, 119, 6, 0.10); }
   </style>
 
-  <script src="utils.js?v=1.7.5" defer></script>
+  <script src="utils.js?v=1.9.0" defer></script>
 </head>
 <body>
   <header>
@@ -41,6 +41,23 @@
     <div class="profile-section">
       <h3 data-i18n="weekly-report-title">📊 Weekly Report</h3>
       <div id="weekly-report"></div>
+    </div>
+
+    <!-- Comeback Challenge -->
+    <div class="profile-section" id="comeback-section" style="display:none">
+      <div id="comeback-banner" class="comeback-banner" role="status"></div>
+    </div>
+
+    <!-- Data & Backup -->
+    <div class="profile-section">
+      <h3 data-i18n="backup-title">💾 Your Data & Backup</h3>
+      <p class="backup-desc" data-i18n="backup-desc">Everything lives in this browser only. If you clear site data it is gone for good — download a backup file now and then to keep your journal and progress safe.</p>
+      <div class="backup-actions">
+        <button class="btn btn-primary" id="backup-export-btn" data-i18n="backup-export">⬇️ Export Backup</button>
+        <button class="btn btn-secondary" id="backup-import-btn" data-i18n="backup-import">⬆️ Import Backup</button>
+        <input type="file" id="backup-import-input" accept=".json,application/json" style="display:none" aria-hidden="true" tabindex="-1">
+      </div>
+      <p id="backup-status" class="backup-status" role="status" aria-live="polite"></p>
     </div>
   </main>
 
@@ -81,7 +98,7 @@
         <span class="profile-stat-label">${t('profile-week-sessions') || 'This Week'}</span>
       </div>
       <div class="profile-stat">
-        <span class="profile-stat-value">${report.streak.current} 🔥</span>
+        <span class="profile-stat-value">${report.streak.current} ${isStreakAlive(report.streak) ? '🔥' : '🌱'}</span>
         <span class="profile-stat-label">${t('profile-streak') || 'Current Streak'}</span>
       </div>
       <div class="profile-stat">
@@ -108,24 +125,107 @@
       shareResult(text, window.location.origin + window.location.pathname);
     };
 
-    // Render weekly report
+    // Weekly recap card ("Wrapped"-style)
+    const recap = getWeekRecap();
     const weeklyEl = document.getElementById('weekly-report');
+    const topMeta = recap.topSource ? (RECAP_SOURCE_META[recap.topSource] || null) : null;
+    const topLabel = topMeta ? (t(topMeta.key) || recap.topSource) : (recap.topSource || '—');
+    const topIcon = topMeta ? topMeta.icon : '✨';
+    const streakBits = [
+      recap.streakAlive
+        ? t('recap-streak-alive', { n: recap.streak.current })
+        : t('recap-streak-broken')
+    ];
+    if (recap.streak.best > 0) streakBits.push('🏆 ' + recap.streak.best);
+    if (recap.freezes > 0) streakBits.push(t('recap-freezes', { n: recap.freezes }));
     weeklyEl.innerHTML = `
-      <div class="profile-stats">
-        <div class="profile-stat">
-          <span class="profile-stat-value">${report.weekXp}</span>
-          <span class="profile-stat-label">${t('profile-week-xp')}</span>
+      <div class="recap-card">
+        <div class="recap-emoji">🌟</div>
+        <h4 class="recap-heading">${t('recap-title')}</h4>
+        <div class="recap-grid">
+          <div class="recap-stat">
+            <span class="recap-value">${recap.daysPracticed}<small>/7</small></span>
+            <span class="recap-label">${t('recap-days')}</span>
+          </div>
+          <div class="recap-stat">
+            <span class="recap-value">${recap.weekXp}</span>
+            <span class="recap-label">${t('recap-xp')}</span>
+          </div>
+          <div class="recap-stat">
+            <span class="recap-value">${recap.weekSessions}</span>
+            <span class="recap-label">${t('recap-sessions')}</span>
+          </div>
+          <div class="recap-stat">
+            <span class="recap-value">${topIcon} ${topLabel}</span>
+            <span class="recap-label">${t('recap-top')}</span>
+          </div>
         </div>
-        <div class="profile-stat">
-          <span class="profile-stat-value">${report.weekSessions}</span>
-          <span class="profile-stat-label">${t('profile-week-sessions-lbl')}</span>
-        </div>
-        <div class="profile-stat">
-          <span class="profile-stat-value">${report.streak.best}</span>
-          <span class="profile-stat-label">${t('profile-best-streak')}</span>
-        </div>
+        <p class="recap-streak">${streakBits.join(' · ')}</p>
+        <button class="btn btn-secondary recap-share" id="recap-share-btn">${t('recap-share')}</button>
       </div>
     `;
+    document.getElementById('recap-share-btn').onclick = () => {
+      const text = t('recap-share-text', { days: recap.daysPracticed, xp: recap.weekXp, sessions: recap.weekSessions, top: topLabel });
+      const btn = document.getElementById('recap-share-btn');
+      if (navigator.share) {
+        navigator.share({ title: 'Psychic101', text, url: window.location.origin + window.location.pathname }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const original = btn.textContent;
+          btn.textContent = t('share-copied');
+          setTimeout(() => { btn.textContent = original; }, 2000);
+        });
+      }
+    };
+
+    // Comeback challenge banner
+    const comeback = getComeback();
+    const comebackSection = document.getElementById('comeback-section');
+    const comebackEl = document.getElementById('comeback-banner');
+    if (comeback && comebackSection && comebackEl) {
+      comebackSection.style.display = '';
+      if (comeback.done) {
+        comebackEl.className = 'comeback-banner comeback-done';
+        comebackEl.textContent = '🎉 ' + t('comeback-done');
+      } else {
+        const remaining = Math.max(0, (comeback.target || 3) - ((comeback.days || []).length));
+        comebackEl.className = 'comeback-banner';
+        comebackEl.innerHTML = '💪 <strong>' + t('comeback-title') + '</strong> — ' +
+          t('comeback-active', { n: comeback.streak || 0, remaining: remaining });
+      }
+    }
+
+    // Backup: export / import
+    const exportBtn = document.getElementById('backup-export-btn');
+    const importBtn = document.getElementById('backup-import-btn');
+    const importInput = document.getElementById('backup-import-input');
+    const backupStatus = document.getElementById('backup-status');
+    if (exportBtn && backupStatus) {
+      exportBtn.onclick = () => {
+        downloadBackup();
+        backupStatus.textContent = t('backup-exported');
+      };
+    }
+    if (importBtn && importInput && backupStatus) {
+      importBtn.onclick = () => importInput.click();
+      importInput.onchange = () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (!confirm(t('backup-confirm'))) { importInput.value = ''; return; }
+          const res = importBackupText(String(reader.result));
+          if (!res.ok) {
+            backupStatus.textContent = t('backup-invalid');
+            importInput.value = '';
+            return;
+          }
+          backupStatus.textContent = t('backup-imported', { n: res.count });
+          setTimeout(() => window.location.reload(), 1200);
+        };
+        reader.readAsText(file);
+      };
+    }
 
     // Check for new badges
     checkBadges();

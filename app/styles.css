@@ -1929,3 +1929,52 @@ footer {
   80% { transform: translateX(4px); }
 }
 .result-badge.result-miss { animation: p101-shake 0.45s ease-in-out; }
+
+/* ─── v1.9.0: Weekly recap card, backup section, comeback banner ─── */
+.recap-card {
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-light2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  text-align: center;
+}
+.recap-emoji { font-size: 2rem; line-height: 1; }
+.recap-heading { margin: 0.4rem 0 1rem; font-size: 1.05rem; color: var(--text); }
+.recap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+.recap-stat {
+  background: var(--surface);
+  border-radius: calc(var(--radius) - 4px);
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.recap-value { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+.recap-value small { font-size: 0.8rem; color: var(--text-dim); font-weight: 500; }
+.recap-label { font-size: 0.78rem; color: var(--text-dim); }
+.recap-streak { margin: 1rem 0 0.75rem; font-weight: 600; color: var(--text); }
+.recap-share { margin-top: 0.25rem; }
+@media (min-width: 640px) {
+  .recap-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.backup-desc { color: var(--text-dim); font-size: 0.9rem; margin: 0.5rem 0 0.9rem; }
+.backup-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.backup-status { margin-top: 0.6rem; font-size: 0.9rem; color: var(--text-dim); min-height: 1.2em; }
+
+.comeback-banner {
+  background: var(--accent-light3);
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.comeback-banner.comeback-done {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: var(--success);
+}

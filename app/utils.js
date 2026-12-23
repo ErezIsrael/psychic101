@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -434,6 +434,30 @@ const TRANSLATIONS = {
     'profile-week-xp': 'XP This Week',
     'profile-week-sessions-lbl': 'Sessions This Week',
     'profile-best-streak': 'Best Streak',
+    // Backup, recap & streak freezes (v1.9.0)
+    'backup-title': '💾 Your Data & Backup',
+    'backup-desc': 'Everything lives in this browser only. If you clear site data it is gone for good — download a backup file now and then to keep your journal and progress safe.',
+    'backup-export': '⬇️ Export Backup',
+    'backup-import': '⬆️ Import Backup',
+    'backup-exported': '✅ Backup file downloaded. Store it somewhere safe!',
+    'backup-imported': '✅ Backup imported ({n} items). Reloading…',
+    'backup-invalid': '❌ That file is not a valid Psychic101 backup.',
+    'backup-confirm': 'Importing will replace your current Psychic101 data with the backup. Continue?',
+    'recap-title': '🌟 Your Week in Psychic101',
+    'recap-days': 'days practiced',
+    'recap-xp': 'XP earned',
+    'recap-sessions': 'sessions',
+    'recap-top': 'Top focus',
+    'recap-streak-alive': '🔥 {n}-day streak — keep it going!',
+    'recap-streak-broken': 'Streak paused — every new day is a fresh start 🌱',
+    'recap-freezes': '🛡️ {n}/2 streak freezes',
+    'recap-share': '📣 Share my week',
+    'recap-share-text': 'My week on Psychic101: {days} practice days, {xp} XP, {sessions} sessions. Top focus: {top} 🔮',
+    'freezes-title': '🛡️ Streak Freezes',
+    'freezes-desc': 'Earn one freeze for every 7-day streak (up to 2). A freeze automatically covers a missed day, so your streak survives.',
+    'comeback-title': '💪 Comeback Challenge',
+    'comeback-active': 'Your {n}-day streak ended. {remaining} more practice day(s) to earn a bonus streak freeze + 30 XP!',
+    'comeback-done': '🎉 Comeback complete! Bonus streak freeze earned.',
     'reveal-card': '🔍 Reveal Card',
     'simplified-deck': 'Simplified Deck',
     'zener-title-hub': 'Zener Symbol Trainer',
@@ -1302,6 +1326,30 @@ const TRANSLATIONS = {
     'profile-week-xp': 'נקודות השבוע',
     'profile-week-sessions-lbl': 'מפגשים השבוע',
     'profile-best-streak': 'רצף שיא',
+    // Backup, recap & streak freezes (v1.9.0)
+    'backup-title': '💾 הנתונים והגיבוי שלך',
+    'backup-desc': 'הכול חי רק בדפדפן הזה. אם תמחק את נתוני האתר, הכול ייעלמו — הורד קובץ גיבוי מעת לעת כדי לשמור על היומן וההתקדמות.',
+    'backup-export': '⬇️ ייצוא גיבוי',
+    'backup-import': '⬆️ ייבוא גיבוי',
+    'backup-exported': '✅ קובץ הגיבוי הורד. שמור אותו במקום בטוח!',
+    'backup-imported': '✅ הגיבוי יובא ({n} פריטים). טוען מחדש…',
+    'backup-invalid': '❌ הקובץ אינו גיבוי תקין של Psychic101.',
+    'backup-confirm': 'יבוא גיבוי יחליף את נתוני Psychic101 הנוכחיים בגיבוי. להמשיך?',
+    'recap-title': '🌟 השבוע שלך ב־Psychic101',
+    'recap-days': 'ימי אימון',
+    'recap-xp': 'נקודות XP שהרווחת',
+    'recap-sessions': 'סשנים',
+    'recap-top': 'מיקוד עיקרי',
+    'recap-streak-alive': '🔥 רצף של {n} ימים — כך להמשיך!',
+    'recap-streak-broken': 'הרצף בהפסקה — כל יום חדש הוא התחלה חדשה 🌱',
+    'recap-freezes': '🛡️ {n}/2 קפיצות רצף',
+    'recap-share': '📣 שתף את השבוע שלי',
+    'recap-share-text': 'השבוע שלי ב־Psychic101: {days} ימי אימון, {xp} נקודות XP, {sessions} סשנים. מיקוד עיקרי: {top} 🔮',
+    'freezes-title': '🛡️ קפיצות רצף',
+    'freezes-desc': 'צבור קפיצה אחת על כל רצף של 7 ימים (עד 2). קפיצה מסתירה יום שפספסת אוטומטית, כך שהרצף שורד.',
+    'comeback-title': '💪 אתגר החזרה',
+    'comeback-active': 'הרצף שלך בת {n} ימים נשבר. עוד {remaining} ימי אימון ותקבל קפיצת רצף בונוס + 30 נקודות XP!',
+    'comeback-done': '🎉 החזרה הושלמה! קפיצת רצף בונוס נצברה.',
     'reveal-card': '🔍 חשוף קלף',
     'simplified-deck': 'חפיסה מופשטת',
     'zener-title-hub': 'מאמן סמלי זנר',
@@ -2235,6 +2283,70 @@ function saveData(key, data) {
   console.warn('saveData: no storage available for', key);
 }
 
+// ─── Backup: export / import all local data (v1.9.0) ──────
+const BACKUP_APP_KEYS = [
+  'rv_sessions', 'rv_history', 'partner_history', 'card_guess_history', 'card_session',
+  'zener_session', 'zener_history', 'dial_history', 'dice_history', 'color_history',
+  'pulse_history', 'mind_history', 'orb_history', 'journal_entries', 'dream_entries',
+  'grounding_history', 'clair_assessment', 'clair_training_log'
+];
+
+function isAppStorageKey(key) {
+  return key.indexOf('p101_') === 0 || key.indexOf('psychic101_') === 0 || BACKUP_APP_KEYS.indexOf(key) !== -1;
+}
+
+function _readRawValue(key) {
+  let v = null;
+  try { v = localStorage.getItem(key); } catch (e) {}
+  if (v === null) { try { v = sessionStorage.getItem(key); } catch (e) {} }
+  return v;
+}
+
+function exportBackup() {
+  const out = { app: 'psychic101', version: APP_VERSION, exported: new Date().toISOString(), entries: {} };
+  const seen = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && isAppStorageKey(key)) { seen[key] = true; out.entries[key] = _readRawValue(key); }
+    }
+  } catch (e) {}
+  try {
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const key = sessionStorage.key(i);
+      if (key && isAppStorageKey(key) && !seen[key]) out.entries[key] = _readRawValue(key);
+    }
+  } catch (e) {}
+  return out;
+}
+
+function downloadBackup() {
+  const data = exportBackup();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'psychic101-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function importBackupText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { return { ok: false, error: 'invalid' }; }
+  if (!data || data.app !== 'psychic101' || !data.entries || typeof data.entries !== 'object') {
+    return { ok: false, error: 'invalid' };
+  }
+  let count = 0;
+  for (const key of Object.keys(data.entries)) {
+    if (!isAppStorageKey(key)) continue; // safety: never write foreign keys
+    try { localStorage.setItem(key, String(data.entries[key])); count++; } catch (e) {}
+  }
+  return { ok: true, count };
+}
+
 // ─── Navigation ───────────────────────────────────────────
 function showScreen(name) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -2382,23 +2494,108 @@ function getStreak() {
   return data;
 }
 
+// ─── Streak Freezes (earned by practice, max 2) ───────────
+const FREEZE_MAX = 2;
+
+function getFreezeTokens() {
+  try {
+    const n = parseInt(localStorage.getItem('p101_streak_freezes') || '0', 10);
+    return isNaN(n) ? 0 : Math.max(0, Math.min(FREEZE_MAX, n));
+  } catch (e) { return 0; }
+}
+
+function setFreezeTokens(n) {
+  try { localStorage.setItem('p101_streak_freezes', String(Math.max(0, Math.min(FREEZE_MAX, n)))); } catch (e) {}
+}
+
+// One freeze per 7 consecutive practice days (milestone-guarded)
+function earnStreakFreeze(streakCount) {
+  if (!streakCount || streakCount % 7 !== 0) return false;
+  let milestone = 0;
+  try { milestone = parseInt(localStorage.getItem('p101_freeze_milestone') || '0', 10) || 0; } catch (e) {}
+  if (milestone >= streakCount) return false;
+  try { localStorage.setItem('p101_freeze_milestone', String(streakCount)); } catch (e) {}
+  if (getFreezeTokens() >= FREEZE_MAX) return false;
+  setFreezeTokens(getFreezeTokens() + 1);
+  return true;
+}
+
+// Is the current streak still alive (practiced today or yesterday)?
+function isStreakAlive(s) {
+  if (!s || !s.lastDate) return false;
+  const today = new Date().toISOString().slice(0, 10);
+  if (s.lastDate === today) return true;
+  const y = new Date(Date.now() - 86400000);
+  return s.lastDate === y.toISOString().slice(0, 10);
+}
+
+// ─── Comeback Challenge (after a 3+ day streak breaks) ────
+function getComeback() {
+  try {
+    const c = JSON.parse(localStorage.getItem('p101_comeback') || 'null');
+    return (c && typeof c === 'object') ? c : null;
+  } catch (e) { return null; }
+}
+
+function startComeback(dateStr, streakLen) {
+  saveData('p101_comeback', { brokeOn: dateStr, streak: streakLen, target: 3, days: [], done: false });
+}
+
+function updateComebackProgress() {
+  const c = getComeback();
+  if (!c || c.done) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const broke = new Date(c.brokeOn);
+  const now = new Date(today);
+  if (!isNaN(broke) && Math.round((now - broke) / 86400000) > 14) {
+    try { localStorage.removeItem('p101_comeback'); } catch (e) {} // expired
+    return;
+  }
+  if (!Array.isArray(c.days)) c.days = [];
+  if (!c.days.includes(today)) c.days.push(today);
+  const target = c.target || 3;
+  if (c.days.length >= target) {
+    c.done = true;
+    if (getFreezeTokens() < FREEZE_MAX) setFreezeTokens(getFreezeTokens() + 1);
+    addXp(30, 'comeback');
+  }
+  saveData('p101_comeback', c);
+}
+
 function updateStreak() {
   const today = new Date().toISOString().slice(0, 10);
   let data = loadData('p101_streak') || { current: 0, best: 0, lastDate: null };
 
   if (data.lastDate === today) return data; // already practiced today
 
-  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-
-  if (data.lastDate === yesterday) {
-    data.current++;
-  } else if (data.lastDate !== today) {
-    data.current = 1; // reset or start new
+  if (data.lastDate) {
+    const lastDate = new Date(data.lastDate);
+    const todayDate = new Date(today);
+    const diffDays = Math.round((todayDate - lastDate) / (1000 * 60 * 60 * 24));
+    if (diffDays === 1) {
+      data.current++;
+    } else if (diffDays > 1) {
+      const missed = diffDays - 1;
+      const tokens = getFreezeTokens();
+      if (missed > 0 && tokens >= missed) {
+        // Streak freeze covers every missed day — the streak survives
+        setFreezeTokens(tokens - missed);
+      } else {
+        // Streak breaks — remember it for the comeback challenge
+        const ended = Math.max(data.current, data.best || 0);
+        if (ended >= 3) startComeback(today, ended);
+        data.current = 1; // reset or start new
+      }
+    }
+  } else {
+    data.current = 1;
   }
 
   data.lastDate = today;
   data.best = Math.max(data.best, data.current);
   saveData('p101_streak', data);
+  earnStreakFreeze(data.current);
+  updateComebackProgress();
   return data;
 }
 
@@ -2734,6 +2931,58 @@ function getWeeklyReport() {
   const weekSessions = Object.values(profile).reduce((s, a) => s + (a.lastSession && a.lastSession >= weekAgo ? 1 : 0), 0);
 
   return { weekXp, totalSessions, weekSessions, streak, level, badgesCount: badges.length, totalBadges: BADGES.length };
+}
+
+// ─── Weekly Recap ("Wrapped"-style, v1.9.0) ───────────────
+const RECAP_SOURCE_META = {
+  'card-guess': { icon: '🃏', key: 'card-title' },
+  'zener': { icon: '⭕', key: 'zener-title' },
+  'rv-trainer': { icon: '🔮', key: 'rv-trainer-title' },
+  'random-viewer': { icon: '🌍', key: 'random-viewer-title' },
+  'partner': { icon: '👥', key: 'partner-title' },
+  'clair-id': { icon: '👁', key: 'clair-title' },
+  'clair-id-training': { icon: '👁', key: 'clair-title' },
+  'dial-trainer': { icon: '🎯', key: 'dial-title' },
+  'intuition-dice': { icon: '🎲', key: 'dice-title' },
+  'color-sense': { icon: '🎨', key: 'color-title' },
+  'mind-reader': { icon: '🧠', key: 'mind-title' },
+  'focus-orb': { icon: '🔵', key: 'orb-title' },
+  'energy-pulse': { icon: '⚡', key: 'pulse-title' },
+  'dream-catcher': { icon: '🌙', key: 'catcher-title' },
+  'telepathy-game': { icon: '📡', key: 'tele-title' },
+  'journal': { icon: '📓', key: 'journal-title' },
+  'dream-tracker': { icon: '🌙', key: 'dream-title' },
+  'grounding': { icon: '🌳', key: 'grounding-title' }
+};
+
+function getWeekRecap() {
+  const xp = getXp();
+  const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const recent = (xp.history || []).filter(h => h && h.date >= weekAgo && h.source && String(h.source).indexOf('badge-') !== 0);
+  const daySet = {};
+  const bySource = {};
+  let dayCount = 0;
+  for (const h of recent) {
+    const d = new Date(h.date).toISOString().slice(0, 10);
+    if (!daySet[d]) { daySet[d] = true; dayCount++; }
+    bySource[h.source] = (bySource[h.source] || 0) + 1;
+  }
+  let topSource = null, topCount = 0;
+  for (const src of Object.keys(bySource)) {
+    if (bySource[src] > topCount) { topCount = bySource[src]; topSource = src; }
+  }
+  const report = getWeeklyReport();
+  const streak = getStreak();
+  return {
+    daysPracticed: dayCount,
+    weekXp: report.weekXp,
+    weekSessions: report.weekSessions,
+    topSource,
+    streak,
+    streakAlive: isStreakAlive(streak),
+    freezes: getFreezeTokens(),
+    level: report.level
+  };
 }
 
 // ─── Session Scoring ────────────────────────────────────────
