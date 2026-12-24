@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.9.5';
+const APP_VERSION = '1.9.7';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -26,14 +26,17 @@ function detectStorage() {
 }
 
 function getStoredLang() {
+  // 1. Explicit ?lang= URL param WINS — it "forces" the language (shared links,
+  //    goHome). Persisted on init so later pages without the param still match.
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang && TRANSLATIONS[urlLang]) return urlLang;
+  // 2. Stored preference (set when the user explicitly picks EN/HE)
   const st = detectStorage();
   if (st === 'local') { try { const v = localStorage.getItem('p101_lang'); if (v) return v; } catch(e) {} }
   if (st === 'session') { try { const v = sessionStorage.getItem('p101_lang'); if (v) return v; } catch(e) {} }
   if (st === 'cookie') { const m = document.cookie.match(/p101_lang=([^;]+)/); if (m) return m[1]; }
-  const params = new URLSearchParams(window.location.search);
-  const urlLang = params.get('lang');
-  if (urlLang && TRANSLATIONS[urlLang]) return urlLang;
-  // Auto-detect from browser language (he → Hebrew, otherwise English)
+  // 3. Auto-detect from browser language (he → Hebrew, otherwise English)
   const browser = navigator.language.slice(0, 2);
   if (browser === 'he') return 'he';
   return 'en';
@@ -49,6 +52,34 @@ function setStoredLang(lang) {
 
 const TRANSLATIONS = {
   en: {
+    // Missing-key fixes (v1.9.6): footer links + form placeholders
+    'footer-home': 'Home',
+    'footer-about': 'About',
+    'footer-privacy': 'Privacy',
+    'card-notes-placeholder': 'What did you feel? Colors, temperatures, shapes...',
+    'card-result-placeholder': 'How did the session feel? Any patterns?',
+    'zener-notes-placeholder': 'How did the session feel? Any patterns?',
+    'dream-title-ph': 'e.g., Flying over a city',
+    'dream-desc-ph': 'Describe the dream in detail...',
+    'dream-precog-ph': 'What event did the dream predict?',
+    'dream-search-ph': 'Search dreams...',
+    'senses-ph': 'Type what you observe...',
+    'rooting-ph': 'Describe the sensations...',
+    'entry-title-ph': 'e.g., Premonition about phone call',
+    'entry-impression-ph': 'What did you see, feel, hear, or sense?',
+    'entry-context-ph': 'What were you doing? Where were you?',
+    'entry-outcome-ph': 'Did anything happen to confirm or deny this?',
+    'search-entries': 'Search entries...',
+    'holder-target-ph': 'e.g., The Eiffel Tower at sunset',
+    'holder-details-ph': 'Key features, colors, context...',
+    'holder-viewer-ph': "Paste the viewer's impressions here...",
+    'viewer-code-ph': 'e.g., RV-4A7B',
+    'viewer-impressions-ph': 'Colors, shapes, textures, emotions, locations...',
+    'viewer-sensory-ph': 'Visual, auditory, tactile, olfactory...',
+    'viewer-emotions-ph': 'Feelings, moods, abstract concepts...',
+    'comp-notes-ph': 'What matched? What was off?',
+    'rv-impressions-ph': 'Colors, shapes, textures, emotions, locations...',
+    'rv-reflection-ph': 'What matched? What was off?',
     // Shared UI
     'lang-label': 'Language',
     'back-home': '← Back to Home',
@@ -65,6 +96,7 @@ const TRANSLATIONS = {
     'history': '📋 History',
     'training': '🏋 Training',
     'close': 'Close',
+    'skip-to-content': 'Skip to content',
     'loading-tip': 'Loading tip...',
     'no-data': 'No data yet.',
     'date': 'Date',
@@ -960,6 +992,7 @@ const TRANSLATIONS = {
     'profile-xp': 'Total XP',
     'profile-badges': 'Badges Earned',
     'onboard-title': '🔮 Welcome to Psychic101',
+    'onboard-close': 'Close onboarding',
     'onboard-desc': 'Your journey into psychic exploration starts here. Here\'s how to get the most out of this experience:',
     'onboard-step1': 'Start with the apps that interest you most',
     'onboard-step2': 'Practice a little every day — consistency is key',
@@ -1006,6 +1039,34 @@ const TRANSLATIONS = {
     'visual-streak-flame': '🔥 Streak',
   },
   he: {
+    // Missing-key fixes (v1.9.6): footer links + form placeholders
+    'footer-home': 'בית',
+    'footer-about': 'אודות',
+    'footer-privacy': 'פרטיות',
+    'card-notes-placeholder': 'מה הרגשת? צבעים, טמפרטורות, צורות...',
+    'card-result-placeholder': 'איך הרגשת במהלך הסשן? יש דפוסים?',
+    'zener-notes-placeholder': 'איך הרגשת במהלך הסשן? יש דפוסים?',
+    'dream-title-ph': 'לדוגמה: מעופף מעל עיר',
+    'dream-desc-ph': 'תאר את החלום בפירוט...',
+    'dream-precog-ph': 'איזה אירוע החלום חיזה?',
+    'dream-search-ph': 'חיפוש חלומות...',
+    'senses-ph': 'כתוב מה שאתה מבחין...',
+    'rooting-ph': 'תאר את התחושות...',
+    'entry-title-ph': 'לדוגמה: תחושה מוקדמת לפני שיחה',
+    'entry-impression-ph': 'מה ראית, הרגשת, שמעת או חשת?',
+    'entry-context-ph': 'מה עשית? איפה היית?',
+    'entry-outcome-ph': 'האם משהו קרה שאישר או הפריך את זה?',
+    'search-entries': 'חיפוש רשומות...',
+    'holder-target-ph': 'לדוגמה: מגדל אייפל בשקיעה',
+    'holder-details-ph': 'מאפיינים מרכזיים, צבעים, הקשר...',
+    'holder-viewer-ph': 'הדבק כאן את הרושמים של הצופה...',
+    'viewer-code-ph': 'לדוגמה: RV-4A7B',
+    'viewer-impressions-ph': 'צבעים, צורות, מרקמים, רגשות, מיקומים...',
+    'viewer-sensory-ph': 'ויזואלי, שמיעתי, מגע, ריח...',
+    'viewer-emotions-ph': 'רגשות, מצבי רוח, מושגים מופשטים...',
+    'comp-notes-ph': 'מה התאים? מה לא?',
+    'rv-impressions-ph': 'צבעים, צורות, מרקמים, רגשות, מיקומים...',
+    'rv-reflection-ph': 'מה התאים? מה לא?',
     // Shared UI
     'lang-label': 'שפה',
     'back-home': '← חזרה לבית',
@@ -1022,6 +1083,7 @@ const TRANSLATIONS = {
     'history': '📋 היסטוריה',
     'training': '🏋 אימון',
     'close': 'סגירה',
+    'skip-to-content': 'דלג לתוכן',
     'loading-tip': 'טוען טיפ...',
     'no-data': 'אין נתונים עדיין.',
     'date': 'תאריך',
@@ -1918,6 +1980,7 @@ const TRANSLATIONS = {
     'profile-xp': 'סה"כ XP',
     'profile-badges': 'תגים הושגו',
     'onboard-title': '🔮 ברוכים הבאים ל-Psychic101',
+    'onboard-close': 'סגירת המדריך',
     'onboard-desc': 'המסע שלך לגילוי פסיכי מתחיל כאן. הנה איך לקבל את המרב מהחוויה:',
     'onboard-step1': 'התחל עם האפליקציות שמעניינות אותך ביותר',
     'onboard-step2': 'תרגל קצת כל יום — עקביות היא המפתח',
@@ -1967,6 +2030,13 @@ const TRANSLATIONS = {
 
 // Translate a key, with optional replacements
 let currentLang = getStoredLang() || 'en';
+
+// An explicit ?lang= choice wins (getStoredLang checks it first); persist it so
+// navigation to pages without the param keeps the chosen language.
+(function persistUrlLang() {
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  if (urlLang && TRANSLATIONS[urlLang]) setStoredLang(urlLang);
+})();
 
 function t(key, replacements) {
   let str = TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS.en[key] || key;
@@ -3176,9 +3246,9 @@ function renderOnboarding() {
   const t = window.t || ((k) => k);
   container.innerHTML = `
     <div class="onboarding-modal">
-      <button class="onboard-close btn-sm" aria-label="Close onboarding">✕</button>
+      <button class="onboard-close btn-sm" aria-label="${t('onboard-close') || 'Close onboarding'}">✕</button>
       <div class="onboarding-content">
-        <h2><span aria-hidden="true">${t('onboard-title') || '🔮 Welcome to Psychic101'}</span><span class="sr-only">Welcome to Psychic101</span></h2>
+        <h2>${t('onboard-title') || '🔮 Welcome to Psychic101'}</h2>
         <p>${t('onboard-desc') || 'Your journey into psychic exploration starts here. Here\'s how to get the most out of this experience:'}</p>
         <div class="onboard-steps">
           <div class="onboard-step">
