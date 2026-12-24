@@ -11,7 +11,7 @@
 ## Features
 
 - **18 apps** covering remote viewing, ESP training, intuition games, dream work, and more
-- **Bilingual** — English and Hebrew (RTL), auto-detected from browser language
+- **Trilingual** — English, Hebrew, and Arabic (RTL), auto-detected from browser language
 - **Gamified** — XP, levels, badges, streaks (with earned streak freezes & comeback challenges), daily challenges, weekly recap card, and confetti
 - **Psychic Profile** — Track your level, stats, badges, and weekly progress
 - **100% private** — Zero tracking, zero analytics, zero cookies. All data stays in your browser (`localStorage`)
