@@ -3,7 +3,7 @@
 // navigations (fresh when online, cached when offline); cache-first for
 // static assets (respects the ?v= cache-bust since the full URL is the key).
 // Cross-origin requests (picsum.photos, wikipedia) are never intercepted.
-const VERSION = 'p101-1.11.0';
+const VERSION = 'p101-1.11.1';
 const ASSET_CACHE = VERSION + '-assets';
 const PAGE_CACHE = VERSION + '-pages';
 
@@ -37,9 +37,9 @@ const PRECACHE_URLS = [
   "/terms-he",
   "/terms",
   "/zener",
-  "/utils.js?v=1.11.0",
-  "/styles.css?v=1.11.0",
-  "/index-app.js?v=1.11.0",
+  "/utils.js?v=1.11.1",
+  "/styles.css?v=1.11.1",
+  "/index-app.js?v=1.11.1",
   "/og-image.png",
   "/icon-192.png",
   "/icon-512.png",
@@ -92,7 +92,8 @@ self.addEventListener('fetch', (event) => {
           const clean = path.replace(/\.html$/, '');
           return caches.match(req)
             .then((m) => m || (clean !== path ? caches.match(clean) : null))
-            .then((m) => m || caches.match('/'));
+            .then((m) => m || caches.match('/'))
+            .then((m) => m || Response.error());
         })
     );
     return;
@@ -105,10 +106,10 @@ self.addEventListener('fetch', (event) => {
       return fetch(req).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();
-          caches.open(ASSET_CACHE).then((c) => c.put(req, copy));
+          caches.open(ASSET_CACHE).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      });
+      }).catch(() => Response.error());
     })
   );
 });
