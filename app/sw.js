@@ -3,7 +3,7 @@
 // navigations (fresh when online, cached when offline); cache-first for
 // static assets (respects the ?v= cache-bust since the full URL is the key).
 // Cross-origin requests (picsum.photos, wikipedia) are never intercepted.
-const VERSION = 'p101-1.10.0';
+const VERSION = 'p101-1.11.0';
 const ASSET_CACHE = VERSION + '-assets';
 const PAGE_CACHE = VERSION + '-pages';
 
@@ -37,9 +37,9 @@ const PRECACHE_URLS = [
   "/terms-he",
   "/terms",
   "/zener",
-  "/utils.js?v=1.10.0",
-  "/styles.css?v=1.10.0",
-  "/index-app.js?v=1.10.0",
+  "/utils.js?v=1.11.0",
+  "/styles.css?v=1.11.0",
+  "/index-app.js?v=1.11.0",
   "/og-image.png",
   "/icon-192.png",
   "/icon-512.png",

@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://psychic101.pages.dev/og-image.png">
 
 <meta name="description" content="A free, open-source suite of 18 apps to explore and develop psychic abilities through playful practice, journaling, and analysis.">
-<link rel="stylesheet" href="styles.css?v=1.10.0">
+<link rel="stylesheet" href="styles.css?v=1.11.0">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#a855f7">
   <link rel="apple-touch-icon" href="/icon-192.png">
@@ -55,6 +55,8 @@
     <p data-i18n="hero-desc">Explore and develop your psychic abilities through structured practice, journaling, and analysis.</p>
   </div>
 
+  <div id="streak-cta-container"></div>
+
   <div id="time-prompt-container"></div>
   <div id="challenge-container"></div>
   <div id="fun-fact-container"></div>
@@ -68,7 +70,16 @@
     <p data-i18n="about-privacy">This site does not track your data. Everything you see is stored locally in your browser. Released as open source for testing and educational purposes.</p>
   </div>
 
-  <h2 class="section-title entrance" data-i18n="quick-start-title" aria-label="Quick Start">🚀 Quick Start</h2>
+  <nav class="cat-chips entrance" aria-label="App sections">
+    <a href="#sec-quick" data-i18n="chip-quick">🚀 Start</a>
+    <a href="#sec-rv" data-i18n="chip-rv">🎯 RV</a>
+    <a href="#sec-esp" data-i18n="chip-esp">🃏 ESP</a>
+    <a href="#sec-play" data-i18n="chip-play">🎮 Play</a>
+    <a href="#sec-journal" data-i18n="chip-journal">📖 Journal</a>
+    <a href="#sec-prep" data-i18n="chip-prep">🧘 Prep</a>
+  </nav>
+
+  <h2 id="sec-quick" class="section-title entrance" data-i18n="quick-start-title" aria-label="Quick Start">🚀 Quick Start</h2>
   <div class="app-grid entrance">
     <a class="app-card purple" href="intuition-dice.html">
       <span class="app-icon float-animate">🎲</span>
@@ -90,7 +101,7 @@
     </a>
   </div>
 
-  <h2 class="section-title entrance" data-i18n="section-rv" aria-label="Remote Viewing">🎯 Remote Viewing</h2>
+  <h2 id="sec-rv" class="section-title entrance" data-i18n="section-rv" aria-label="Remote Viewing">🎯 Remote Viewing</h2>
   <div class="app-grid entrance">
     <a class="app-card purple" href="rv-trainer.html">
       <span class="app-icon float-animate">🔮</span>
@@ -121,7 +132,7 @@
     <span class="community-callout-arrow" aria-hidden="true">→</span>
   </a>
 
-  <h2 class="section-title entrance" data-i18n="section-esp" aria-label="ESP Training">🃏 ESP Training</h2>
+  <h2 id="sec-esp" class="section-title entrance" data-i18n="section-esp" aria-label="ESP Training">🃏 ESP Training</h2>
   <div class="app-grid entrance">
     <a class="app-card amber" href="zener.html">
       <span class="app-icon float-animate">⭕</span>
@@ -143,7 +154,7 @@
     </a>
   </div>
 
-  <h2 class="section-title entrance" data-i18n="section-play" aria-label="Play & Explore">🎮 Play & Explore</h2>
+  <h2 id="sec-play" class="section-title entrance" data-i18n="section-play" aria-label="Play & Explore">🎮 Play & Explore</h2>
   <div class="app-grid entrance">
     <a class="app-card pink" href="color-sense.html">
       <span class="app-icon float-animate">🎨</span>
@@ -183,7 +194,7 @@
     </a>
   </div>
 
-  <h2 class="section-title entrance" data-i18n="section-journal" aria-label="Journaling & Tracking">📖 Journaling &amp; Tracking</h2>
+  <h2 id="sec-journal" class="section-title entrance" data-i18n="section-journal" aria-label="Journaling & Tracking">📖 Journaling &amp; Tracking</h2>
   <div class="app-grid entrance">
     <a class="app-card green" href="journal.html">
       <span class="app-icon float-animate">📓</span>
@@ -199,7 +210,7 @@
     </a>
   </div>
 
-  <h2 class="section-title entrance" data-i18n="section-prep" aria-label="Preparation & Analysis">🧘 Preparation &amp; Analysis</h2>
+  <h2 id="sec-prep" class="section-title entrance" data-i18n="section-prep" aria-label="Preparation & Analysis">🧘 Preparation &amp; Analysis</h2>
   <div class="app-grid entrance">
     <a class="app-card blue" href="analyzer.html">
       <span class="app-icon float-animate">📊</span>
@@ -222,8 +233,8 @@
   </details>
 </main>
 
-<script src="utils.js?v=1.10.0" defer></script>
-<script src="index-app.js?v=1.10.0" defer></script>
+<script src="utils.js?v=1.11.0" defer></script>
+<script src="index-app.js?v=1.11.0" defer></script>
 
 <footer>
   <div class="footer-inner">

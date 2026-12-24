@@ -2059,3 +2059,89 @@ code {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+/* ─── v1.11.0: hub category chips, app-card status, streak CTA, reduced motion ─── */
+
+/* Sticky category jump-nav (hub) */
+.cat-chips {
+  position: sticky;
+  top: var(--header-h, 3.5rem);
+  z-index: 90;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.6rem 0;
+  margin-bottom: 0.5rem;
+  background: var(--bg);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cat-chips::-webkit-scrollbar { display: none; }
+.cat-chips a {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.cat-chips a:hover { border-color: var(--accent); color: var(--accent); }
+.cat-chips a:active { transform: scale(0.96); }
+
+/* Smooth in-page navigation; landed sections clear the sticky header + chips */
+html { scroll-behavior: smooth; }
+.section-title { scroll-margin-top: calc(var(--header-h, 3.5rem) + var(--chip-h, 3rem) + 0.75rem); }
+
+/* App-card "last played" status */
+.app-status {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* Prominent streak + practice CTA (hub) */
+.streak-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent-light2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.streak-cta-msg { font-weight: 600; color: var(--text); }
+.streak-cta-btn {
+  padding: 0.5rem 1.1rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, box-shadow 0.2s;
+}
+.streak-cta-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* Respect reduced-motion preferences (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.10.1';
+const APP_VERSION = '1.11.0';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -83,6 +83,20 @@ const TRANSLATIONS = {
     'rv-reflection-ph': 'What matched? What was off?',
     // Shared UI
     'lang-label': 'Language',
+    // Hub nav chips, streak CTA, app-card status (v1.11.0)
+    'chip-quick': '🚀 Start',
+    'chip-rv': '🎯 RV',
+    'chip-esp': '🃏 ESP',
+    'chip-play': '🎮 Play',
+    'chip-journal': '📖 Journal',
+    'chip-prep': '🧘 Prep',
+    'streak-cta-today': '🔥 {n}-day streak — you practiced today. Come back tomorrow!',
+    'streak-cta-keep': '🔥 {n}-day streak — keep it going!',
+    'streak-cta-start': '🔥 Start your daily practice streak!',
+    'streak-cta-btn': 'Practice now',
+    'status-today': 'Today',
+    'status-yesterday': 'Yesterday',
+    'status-days-ago': '{n} days ago',
     'back-home': '← Back to Home',
     'back': '← Back',
     'quit': '← Quit',
@@ -1070,6 +1084,20 @@ const TRANSLATIONS = {
     'rv-reflection-ph': 'מה התאים? מה לא?',
     // Shared UI
     'lang-label': 'שפה',
+    // Hub nav chips, streak CTA, app-card status (v1.11.0)
+    'chip-quick': '🚀 התחלה',
+    'chip-rv': '🎯 ראייה',
+    'chip-esp': '🃏 ESP',
+    'chip-play': '🎮 משחקים',
+    'chip-journal': '📖 יומן',
+    'chip-prep': '🧘 הכנה',
+    'streak-cta-today': '🔥 רצף של {n} ימים — תרגלת היום. חזור מחר!',
+    'streak-cta-keep': '🔥 רצף של {n} ימים — להמשיך כך!',
+    'streak-cta-start': '🔥 התחל רצף אימון יומי!',
+    'streak-cta-btn': 'תרגל עכשיו',
+    'status-today': 'היום',
+    'status-yesterday': 'אתמול',
+    'status-days-ago': 'לפני {n} ימים',
     'back-home': '← חזרה לבית',
     'back': '← חזרה',
     'quit': '← יציאה',
@@ -2056,6 +2084,20 @@ const TRANSLATIONS = {
     'rv-impressions-ph': 'ألوان، أشكال، قوام، مشاعر، أماكن...',
     'rv-reflection-ph': 'ما الذي تطابق؟ وما الذي لم يتطابق؟',
     'lang-label': 'اللغة',
+    // Hub nav chips, streak CTA, app-card status (v1.11.0)
+    'chip-quick': '🚀 ابدأ',
+    'chip-rv': '🎯 رؤية',
+    'chip-esp': '🃏 ESP',
+    'chip-play': '🎮 لعب',
+    'chip-journal': '📖 يوميات',
+    'chip-prep': '🧘 تحضير',
+    'streak-cta-today': '🔥 سلسلة من {n} أيام — تدربت اليوم. عد غدًا!',
+    'streak-cta-keep': '🔥 سلسلة من {n} أيام — واصل!',
+    'streak-cta-start': '🔥 ابدأ سلسلة تدريب يومية!',
+    'streak-cta-btn': 'تدرّب الآن',
+    'status-today': 'اليوم',
+    'status-yesterday': 'أمس',
+    'status-days-ago': 'قبل {n} أيام',
     'back-home': '← العودة إلى الرئيسية',
     'back': '← رجوع',
     'quit': '← خروج',
@@ -4256,6 +4298,12 @@ function markAppTried(app) {
       tried.push(app);
       localStorage.setItem('p101_apps_tried', JSON.stringify(tried));
     }
+    // Record last-played timestamp for hub app-card status (v1.11.0)
+    try {
+      let last = JSON.parse(localStorage.getItem('p101_app_last') || '{}');
+      last[app] = Date.now();
+      localStorage.setItem('p101_app_last', JSON.stringify(last));
+    } catch (e) {}
     // Check if all apps tried
     const allApps = ['rv-trainer', 'random-viewer', 'zener', 'card-guess', 'dial-trainer', 'partner', 'journal', 'dream-tracker', 'grounding', 'clair-id', 'intuition-dice', 'color-sense', 'mind-reader', 'focus-orb', 'energy-pulse'];
     if (tried.filter(a => allApps.includes(a)).length >= allApps.length) {

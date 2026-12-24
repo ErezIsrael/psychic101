@@ -50,6 +50,62 @@ function renderActivity() {
   `).join('');
 }
 
+// ─── Hub: app-card "last played" status (v1.11.0) ──────────
+function relativeTime(ts) {
+  const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
+  const startOfThen = new Date(ts); startOfThen.setHours(0, 0, 0, 0);
+  const diffDays = Math.round((startOfToday - startOfThen) / 86400000);
+  if (diffDays <= 0) return t('status-today');
+  if (diffDays === 1) return t('status-yesterday');
+  return t('status-days-ago', { n: diffDays });
+}
+
+function renderAppStatus() {
+  let last = {};
+  try { last = JSON.parse(localStorage.getItem('p101_app_last') || '{}'); } catch (e) {}
+  document.querySelectorAll('.app-card').forEach(card => {
+    const href = card.getAttribute('href') || '';
+    const app = href.replace(/^.*\//, '').replace(/\.html.*$/, '');
+    let st = card.querySelector('.app-status');
+    if (!st) {
+      st = document.createElement('span');
+      st.className = 'app-status';
+      const link = card.querySelector('.app-link');
+      if (link) card.insertBefore(st, link); else card.appendChild(st);
+    }
+    const ts = last[app];
+    if (ts) { st.textContent = '🕐 ' + relativeTime(ts); st.style.display = ''; }
+    else { st.style.display = 'none'; }
+  });
+}
+
+// ─── Hub: prominent streak + practice CTA (v1.11.0) ────────
+// Runs after updateStreak() so the count matches the about-card streak
+// display. Count-based (not today/yesterday) because updateStreak marks
+// lastDate=today on load, which would make a "practiced today" claim unreliable.
+function renderStreakCTA() {
+  const el = document.getElementById('streak-cta-container');
+  if (!el) return;
+  const streak = getStreak();
+  const msgKey = streak.current > 0 ? 'streak-cta-keep' : 'streak-cta-start';
+  const msg = t(msgKey, { n: streak.current || 0 });
+  const ctaHref = 'intuition-dice.html?lang=' + encodeURIComponent(getStoredLang());
+  el.innerHTML =
+    '<div class="streak-cta entrance">' +
+    '<span class="streak-cta-msg">' + msg + '</span>' +
+    '<a class="streak-cta-btn" href="' + ctaHref + '">' + t('streak-cta-btn') + '</a>' +
+    '</div>';
+}
+
+// ─── Hub: sticky-offset CSS vars for the category chips ────
+function setLayoutVars() {
+  const root = document.documentElement;
+  const header = document.querySelector('header');
+  const chips = document.querySelector('.cat-chips');
+  if (header) root.style.setProperty('--header-h', header.offsetHeight + 'px');
+  if (chips) root.style.setProperty('--chip-h', chips.offsetHeight + 'px');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lang-selector').innerHTML = langSelectorHTML();
   applyTranslations();
@@ -58,6 +114,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Phase 1 — Gamification
   updateStreak();
   renderStreak('streak-display');
+  renderStreakCTA();
+  renderAppStatus();
+  setLayoutVars();
+  window.addEventListener('resize', setLayoutVars);
   renderDailyChallenge('challenge-container');
   renderTimePrompt('time-prompt-container');
   renderFunFact('fun-fact-container');
