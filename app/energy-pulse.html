@@ -60,7 +60,7 @@
     <div class="tip-banner" id="tip-banner">
       <span class="tip-icon">💡</span>
       <span class="tip-text" data-i18n="pulse-tip1">Don't watch for the pulse — feel it in your body.</span>
-      <button class="tip-refresh" onclick="refreshTip()">↻</button>
+      <button class="tip-refresh" onclick="refreshLocalTip()">↻</button>
     </div>
     <div class="stats-grid">
       <div class="stat-card"><div class="value" id="stat-rounds">0</div><div class="label" data-i18n="pulse-rounds">Rounds</div></div>
@@ -158,7 +158,7 @@ const PULSE_TIPS = {
 };
 let currentTipIndex = 0;
 
-function refreshTip() {
+function refreshLocalTip() {
   const tips = PULSE_TIPS[currentLang] || PULSE_TIPS.en;
   currentTipIndex = (currentTipIndex + 1) % tips.length;
   document.querySelector('.tip-text').textContent = tips[currentTipIndex];

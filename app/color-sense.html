@@ -60,7 +60,7 @@
     <div class="tip-banner" id="tip-banner">
       <span class="tip-icon">💡</span>
       <span class="tip-text" data-i18n="color-tip1">Don't try to remember — try to sense it from within.</span>
-      <button class="tip-refresh" onclick="refreshTip()">↻</button>
+      <button class="tip-refresh" onclick="refreshLocalTip()">↻</button>
     </div>
     <div class="stats-grid">
       <div class="stat-card"><div class="value" id="stat-rounds">0</div><div class="label" data-i18n="color-total-rounds">Rounds</div></div>
@@ -169,7 +169,7 @@ const COLOR_TIPS = {
 };
 let currentTipIndex = 0;
 
-function refreshTip() {
+function refreshLocalTip() {
   const tips = COLOR_TIPS[currentLang] || COLOR_TIPS.en;
   currentTipIndex = (currentTipIndex + 1) % tips.length;
   document.querySelector('.tip-text').textContent = tips[currentTipIndex];

@@ -60,7 +60,7 @@
     <div class="tip-banner" id="tip-banner">
       <span class="tip-icon">💡</span>
       <span class="tip-text" data-i18n="mind-tip1">Focus on the feeling of the symbol, not its name.</span>
-      <button class="tip-refresh" onclick="refreshTip()">↻</button>
+      <button class="tip-refresh" onclick="refreshLocalTip()">↻</button>
     </div>
     <div class="stats-grid">
       <div class="stat-card"><div class="value" id="stat-rounds">0</div><div class="label" data-i18n="mind-total-rounds">Rounds</div></div>
@@ -177,7 +177,7 @@ const MIND_TIPS = {
 };
 let currentTipIndex = 0;
 
-function refreshTip() {
+function refreshLocalTip() {
   const tips = MIND_TIPS[currentLang] || MIND_TIPS.en;
   currentTipIndex = (currentTipIndex + 1) % tips.length;
   document.querySelector('.tip-text').textContent = tips[currentTipIndex];

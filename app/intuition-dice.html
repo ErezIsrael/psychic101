@@ -78,7 +78,7 @@
     <div class="tip-banner" id="tip-banner">
       <span class="tip-icon">💡</span>
       <span class="tip-text" data-i18n="dice-tip1">Relax and let your intuition guide you. Don't force it — just feel.</span>
-      <button class="tip-refresh" onclick="refreshTip()" title="New tip">↻</button>
+      <button class="tip-refresh" onclick="refreshLocalTip()" title="New tip">↻</button>
     </div>
 
     <div class="stats-grid" id="dice-stats">
@@ -210,7 +210,7 @@ const DICE_TIPS = {
 
 let currentTipIndex = 0;
 
-function refreshTip() {
+function refreshLocalTip() {
   const tips = DICE_TIPS[currentLang] || DICE_TIPS.en;
   currentTipIndex = (currentTipIndex + 1) % tips.length;
   document.querySelector('.tip-text').textContent = tips[currentTipIndex];

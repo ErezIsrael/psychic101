@@ -60,7 +60,7 @@
     <div class="tip-banner" id="tip-banner">
       <span class="tip-icon">💡</span>
       <span class="tip-text" data-i18n="orb-tip1">Sustained focus is the foundation of all psychic abilities.</span>
-      <button class="tip-refresh" onclick="refreshTip()">↻</button>
+      <button class="tip-refresh" onclick="refreshLocalTip()">↻</button>
     </div>
     <div class="stats-grid">
       <div class="stat-card"><div class="value" id="stat-sessions">0</div><div class="label" data-i18n="orb-sessions">Sessions</div></div>
@@ -154,7 +154,7 @@ const ORB_TIPS = {
 };
 let currentTipIndex = 0;
 
-function refreshTip() {
+function refreshLocalTip() {
   const tips = ORB_TIPS[currentLang] || ORB_TIPS.en;
   currentTipIndex = (currentTipIndex + 1) % tips.length;
   document.querySelector('.tip-text').textContent = tips[currentTipIndex];
