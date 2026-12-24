@@ -1,7 +1,7 @@
 // ─── Psychic101 Shared Utilities ──────────────────────────
 
 // ─── Version (update here on each release) ────────────────
-const APP_VERSION = '1.9.7';
+const APP_VERSION = '1.9.8';
 
 // ─── i18n ─────────────────────────────────────────────────
 // Detect once which storage mechanism actually works, then use it exclusively
@@ -1252,15 +1252,15 @@ const TRANSLATIONS = {
     'community-r-rv-name': 'r/remoteviewing',
     'community-r-rv-desc': 'התת-קהילה הראשית לראייה מרחוק — קהילה, תרגול שבועי ודיונים.',
     'community-r-pythia-name': 'Pythia',
-    'community-r-pythia-desc': 'בוט יעדים חינמי של צוות המודרטורים של r/remoteviewing. כל יעד מגיע בתמונה למשוב.',
-    'community-r-rvlink-name': 'מאגרי יעדים של RVLink',
-    'community-r-rvlink-desc': 'אגרגטור של מאגרי יעדים גדולים — ל-Distant Viewing לבדו יש יותר מ-9,600 יעדים.',
-    'community-r-wiki-name': 'וויקי r/remoteviewing — תרגול יעדים',
+    'community-r-pythia-desc': 'בוט יעדים חינמי של צוות המודרטורים של <bdi>r/remoteviewing</bdi>. כל יעד מגיע בתמונה למשוב.',
+    'community-r-rvlink-name': 'מאגרי יעדים של <bdi>RVLink</bdi>',
+    'community-r-rvlink-desc': 'אגרגטור של מאגרי יעדים גדולים — ל-<bdi>Distant Viewing</bdi> לבדו יש יותר מ-<bdi>9,600</bdi> יעדים.',
+    'community-r-wiki-name': 'וויקי <bdi>r/remoteviewing</bdi> — תרגול יעדים',
     'community-r-wiki-desc': 'רשימה מוקפדת של יעדי תרגול ומשאבים מהוויקי של התת-קהילה.',
     'community-r-rvpo-name': 'RemoteViewers.org',
     'community-r-rvpo-desc': 'משאב כללי לראייה מרחוק — היסטוריה, שיטות, כלי אימון והערכת סשנים.',
     'community-note-title': 'הערה לפני שנוסעים',
-    'community-note': 'אלה אתרים בלתי תלויים שנוהלו על ידי קהילות — Psychic101 אינו מפעיל או ממליץ עליהם, ואמינותם המדעית משתנה (ראו <a href="about.html#science">המדע, ביושר</a>). הקישורים נפתחים בלשונית חדשה; לחיצה עליהם איננה חולקת נתונים איתנו. תרגלו במשחק — "פסילה" הוא רק נתון, לא כישלון.',
+    'community-note': 'אלה אתרים בלתי תלויים שנוהלו על ידי קהילות — <bdi>Psychic101</bdi> אינו מפעיל או ממליץ עליהם, ואמינותם המדעית משתנה (ראו <a href="about.html#science">המדע, ביושר</a>). הקישורים נפתחים בלשונית חדשה; לחיצה עליהם איננה חולקת נתונים איתנו. תרגלו במשחק — "פסילה" הוא רק נתון, לא כישלון.',
     'community-callout-title': 'תרגלו עם יעדים קהילתיים',
     'community-callout-desc': 'קודי יעד עיוורים מ-r/remoteviewing, Pythia ומאגרי יעדים — הדביקו אותם למאמן הראייה מרחוק.',
     'rv-community-where': 'צריכים קוד יעד? עיינו במקורות קהילתיים ←',

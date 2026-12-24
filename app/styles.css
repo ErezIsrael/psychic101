@@ -2051,3 +2051,11 @@ footer {
 
 [dir="rtl"] .resource-card:hover { transform: translateX(-3px); }
 [dir="rtl"] .community-callout-arrow { transform: scaleX(-1); }
+
+/* ─── v1.9.8: RTL polish — keep codes/IDs LTR inside RTL pages ─── */
+.target-code,
+.session-item .code,
+code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
